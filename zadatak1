@@ -1,0 +1,93 @@
+<?php
+$fontSize = 16; // default velicina slova
+
+if (isset($_POST["current_size"])) {
+    $fontSize = (int)$_POST["current_size"];
+}
+
+if (isset($_POST["check"]) && isset($_POST["size"])) {
+    $fontSize = (int)$_POST["size"];
+}
+?>
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Forma - Veličina teksta</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #cde8ed;
+            padding: 30px;
+        }
+
+        .forma-box {
+            background: white;
+            width: 320px;
+            border-top: 3px solid #4a3a5c;
+            border-bottom: 3px solid #4a3a5c;
+        }
+
+        .forma-row {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .forma-row label {
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .forma-row input[type="number"] {
+            width: 100%;
+            padding: 6px;
+            font-size: 14px;
+            border: 1px solid #aaa;
+            box-sizing: border-box;
+        }
+
+        .forma-row input[type="checkbox"] {
+            margin-right: 6px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #333;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+
+
+<form method="post">
+    <input type="hidden" name="current_size" value="<?php echo $fontSize; ?>">
+
+    <div class="forma-box">
+        <div class="forma-row">
+            <label for="size">Upišite željenu veličinu slova:</label>
+            <input type="number" id="size" name="size"
+                   value="<?php echo isset($_POST["size"]) ? $_POST["size"] : ""; ?>">
+        </div>
+
+        <div class="forma-row">
+            <label>Potvrdite želite li promijeniti veličinu slova:</label>
+            <input type="checkbox" id="check" name="check">
+            <label for="check">Želim promijeniti veličinu slova</label>
+        </div>
+
+        <button type="submit" class="btn">PROMIJENI</button>
+    </div>
+</form>
+<p style="font-size: <?php echo $fontSize; ?>px;">Nikola Burić</p>
+</body>
+</html>
